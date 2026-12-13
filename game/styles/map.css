@@ -1,0 +1,29 @@
+/* The map: a folded floor plan of the Archive, read from the bottom shelf up to the Candle. */
+.map-screen .plan { position: absolute; left: 24px; top: 70px; width: 820px; height: 716px; background: var(--paper-light); border: 2px solid var(--ink); box-shadow: 5px 5px 0 rgba(42, 37, 32, 0.3); }
+.map-screen .plan svg { position: absolute; inset: 0; }
+.map-screen .room { cursor: default; }
+.map-screen .room.open { cursor: pointer; }
+.map-screen .room .ring { fill: var(--paper-light); stroke: var(--ink); stroke-width: 2; }
+.map-screen .room.done .ring { fill: var(--kraft); }
+.map-screen .room.here .ring { fill: var(--vermilion); stroke: var(--vermilion); }
+.map-screen .room.here .glyph * { stroke: var(--paper-light); }
+.map-screen .room.open .ring { stroke: var(--vermilion); stroke-width: 3; }
+.map-screen .room.open .pulse { fill: none; stroke: var(--vermilion); stroke-width: 2; animation: map-pulse 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.map-screen .room.open:hover .ring, .map-screen .room.focus .ring { fill: #f3d9c8; }
+.map-screen .room.locked { opacity: 0.55; }
+@keyframes map-pulse { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+
+.map-side { position: absolute; left: 870px; top: 70px; width: 386px; bottom: 14px; display: flex; flex-direction: column; gap: 14px; }
+.map-side .panel { background: var(--paper-light); border: 2px solid var(--ink); padding: 14px 16px; }
+.map-side h2 { font-size: 26px; }
+.map-side h3 { font-size: 16px; margin-bottom: 8px; }
+.map-side p { margin: 6px 0 0; font: 500 14px/1.4 var(--sans); color: var(--ink-soft); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; }
+.legend div { display: flex; align-items: center; gap: 7px; font: 600 13px/1.1 var(--sans); }
+.legend svg { width: 26px; height: 26px; flex: none; }
+.choices-list { display: flex; flex-direction: column; gap: 8px; }
+.choice-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1.5px solid var(--ink); background: var(--paper); cursor: pointer; font: 600 14px/1.2 var(--sans); }
+.choice-row:hover, .choice-row.focus { background: #f3d9c8; }
+.choice-row svg { width: 28px; height: 28px; flex: none; }
+.choice-row small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 12px; }
+.choice-row .key { margin-left: auto; }

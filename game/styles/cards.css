@@ -1,0 +1,61 @@
+/* Cards: a flat face is pale paper, a folded face is kraft with its corner turned down. The band on the
+   left edge says the type (attack vermilion, skill indigo, power moss), and the foot of every card says
+   what it turns into once played. */
+.card {
+  position: relative; width: 158px; height: 232px; flex: none;
+  background: var(--paper-light); border: 2px solid var(--ink); border-radius: 4px;
+  box-shadow: 2px 3px 0 rgba(42, 37, 32, 0.35);
+  display: flex; flex-direction: column; padding: 8px 8px 0 14px; overflow: hidden;
+  font-family: var(--sans); color: var(--ink);
+}
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--vermilion); }
+.card.type-skill::before { background: var(--indigo); }
+.card.type-power::before { background: var(--moss); }
+.card.type-status::before { background: var(--ink-soft); }
+
+.card.face-folded { background: var(--kraft); }
+.card.face-folded::after {
+  content: ""; position: absolute; right: -2px; top: -2px; width: 30px; height: 30px;
+  background: linear-gradient(225deg, var(--paper) 0 50%, var(--kraft-dark) 50% 100%);
+  border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+}
+
+.card-head { display: flex; align-items: center; gap: 7px; min-height: 30px; }
+.card-cost {
+  width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper-light);
+  display: grid; place-items: center; font: 700 18px/1 var(--serif);
+}
+.card-cost.cheaper { background: var(--moss); }
+.card-cost.none { background: transparent; border: 1.5px dashed var(--ink-soft); color: var(--ink-soft); font-size: 13px; }
+.card-name { font: 700 16px/1.05 var(--serif); padding-right: 18px; }
+.card-art { height: 64px; margin: 6px 0 4px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.35); display: grid; place-items: center; }
+.face-folded .card-art { background: rgba(255, 255, 255, 0.18); }
+.card-art svg { width: 100%; height: 100%; }
+.card-type { display: flex; justify-content: space-between; font: 700 10px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px; }
+.card-type .hotkey { border: 1px solid var(--ink-soft); border-radius: 2px; padding: 1px 4px; letter-spacing: 0; }
+.card-text { font: 500 13.5px/1.27 var(--sans); flex: 1; }
+.card-text b { font-weight: 800; }
+.card-text .up { color: var(--moss); }
+.card-text .down { color: var(--vermilion); }
+.card-text .kw { font-weight: 700; border-bottom: 1px dotted var(--ink-soft); }
+.card-back {
+  margin: 0 -8px 0 -14px; padding: 6px 8px 7px 14px; border-top: 1.5px dashed var(--ink-soft);
+  font: 500 11.5px/1.25 var(--sans); color: var(--ink-soft); background: rgba(42, 37, 32, 0.05); min-height: 44px;
+}
+.card-back .turn { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 9.5px; color: var(--ink); display: block; margin-bottom: 2px; }
+.card-back .mini-cost { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--ink-soft); color: var(--paper-light); font: 700 10px/1 var(--serif); margin-right: 3px; vertical-align: 1px; }
+
+.card.big { transform: scale(1.18); transform-origin: top center; }
+.card.unplayable .card-cost { background: var(--ink-soft); }
+.card.rarity-rare .card-name { color: var(--vermilion); }
+
+.card-row { display: flex; gap: 26px; justify-content: center; }
+.room-screen .card-row .card { zoom: 1.28; }
+.card-pick { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
+.card-pick .card { transition: transform 120ms ease, box-shadow 120ms ease; }
+.card-pick:hover .card { transform: translateY(-8px); box-shadow: 4px 8px 0 rgba(42, 37, 32, 0.4); }
+.card-pick .rarity { font: 700 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.card-pick.sold { opacity: 0.35; pointer-events: none; }
+.price { font: 700 16px/1 var(--sans); display: flex; align-items: center; gap: 5px; }
+.price svg { width: 18px; height: 18px; }
+.price.short { color: var(--vermilion); }
