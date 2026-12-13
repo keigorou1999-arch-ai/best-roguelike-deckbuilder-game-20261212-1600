@@ -195,20 +195,15 @@ export class CombatScreen {
     c.hand.forEach((card, i) => {
       const playable = !whyUnplayable(c, card);
       const node = cardElement(card, { player: c.player, cost: costOf(c, card), hotkey: i < 10 ? String((i + 1) % 10) : null, playable });
-      const mid = (n - 1) / 2;
-      const rot = n > 1 ? (i - mid) * 2.2 : 0;
-      const drop = n > 1 ? Math.abs(i - mid) ** 2 * 2.2 : 0;
       const left = start + i * step;
       node.style.left = `${left}px`;
       node.style.zIndex = String(10 + i);
-      node.style.transform = `translateY(${drop}px) rotate(${rot}deg)`;
+      this.poseCard(node, card.uid, i, n);
       if (this.fresh.has(card.uid)) {
         node.classList.add('drawn');
         node.style.setProperty('--from-x', `${60 - (HAND_LEFT + left)}px`);
         node.style.animationDelay = `${[...this.fresh].indexOf(card.uid) * 70}ms`;
       } else if (this.flipped.has(card.uid)) node.classList.add('flipped');
-      if (this.selected === card.uid) { node.classList.add('selected'); node.style.transform = 'none'; }
-      if (this.hovered === card.uid) { node.classList.add('hovered'); node.style.transform = 'scale(1.06)'; }
       node.addEventListener('pointerenter', () => { if (!this.drag) { this.hovered = card.uid; this.restyleHand(); } });
       node.addEventListener('pointerleave', () => { if (!this.drag && this.hovered === card.uid) { this.hovered = null; this.restyleHand(); } });
       node.addEventListener('pointerdown', (event) => this.pointerDown(event, card.uid));
@@ -218,20 +213,22 @@ export class CombatScreen {
     return hand;
   }
 
+  /** Card `i` of `n` in the fan: tilted and dropped toward the ends, upright when hovered or chosen. */
+  poseCard(node, uid, i, n) {
+    const tilt = n > 1 ? i - (n - 1) / 2 : 0;
+    node.classList.toggle('hovered', this.hovered === uid);
+    node.classList.toggle('selected', this.selected === uid);
+    node.style.transform = this.selected === uid ? 'none' : this.hovered === uid ? 'scale(1.06)' : `translateY(${tilt * tilt * 2.2}px) rotate(${tilt * 2.2}deg)`;
+  }
+
   /** Re-applies hover and selection to the hand without rebuilding it, so cards glide. */
   restyleHand() {
-    const c = this.combat;
-    const n = c.hand.length;
-    c.hand.forEach((card, i) => {
+    const n = this.combat.hand.length;
+    this.combat.hand.forEach((card, i) => {
       const node = this.handNodes[card.uid];
       if (!node) return;
-      const mid = (n - 1) / 2;
-      const rot = n > 1 ? (i - mid) * 2.2 : 0;
-      const drop = n > 1 ? Math.abs(i - mid) ** 2 * 2.2 : 0;
-      node.classList.toggle('hovered', this.hovered === card.uid);
-      node.classList.toggle('selected', this.selected === card.uid);
       node.classList.remove('drawn', 'flipped');
-      node.style.transform = this.selected === card.uid ? 'none' : this.hovered === card.uid ? 'scale(1.06)' : `translateY(${drop}px) rotate(${rot}deg)`;
+      this.poseCard(node, card.uid, i, n);
     });
   }
 
@@ -514,7 +511,7 @@ export class CombatScreen {
         case 'damage':
           if (!box) break;
           later(() => {
-            if (event.amount > 0) floatNumber(stage, box.x + (n % 2 ? -14 : 18), box.y - 10, String(event.amount), event.burn ? 'heal' : '', hold);
+            if (event.amount > 0) floatNumber(stage, box.x + (n % 2 ? -14 : 18), box.y - 10, String(event.amount), event.burn ? 'heal' : 'hit', hold);
             if (event.blocked > 0) floatNumber(stage, box.x + 40, box.y + 34, `${event.blocked} blocked`, 'blocked', hold);
             if (!hold) {
               replayClass(event.who === 'player' ? this.playerNode : this.enemyNodes[event.who], 'shake');

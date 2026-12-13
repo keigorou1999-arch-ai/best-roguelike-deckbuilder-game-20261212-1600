@@ -42,12 +42,7 @@ function advance(run, floor) {
   return spoils;
 }
 
-/**
- * A mid-run fight at the moment that shows the game best: the hand holds both sides (cards that come
- * back after a shuffle are folded), at least two cards won on the way, and two pests still stand. The
- * crane plays two cards a turn until then, as a cautious player would; seeds after `seed` are tried
- * in order until one reaches such a moment.
- */
+/** A mid-run fight whose hand shows both sides and two won cards, two pests standing (first seed that has one). */
 function findShowcaseFight(seed) {
   for (let s = seed; s < seed + 200; s += 1) {
     const run = newRun(s);
@@ -90,8 +85,13 @@ function combatScene(app, seed) {
 }
 
 function mapScene(app, seed) {
-  const run = newRun(seed);
-  advance(run, 6);
+  // The first seed whose run stands, mid-climb, at a fork of two or more aisles.
+  let run = null;
+  for (let s = seed; s < seed + 40; s += 1) {
+    run = newRun(s);
+    advance(run, 5);
+    if (!run.outcome && nextRooms(run).length >= 2 && run.keepsakes.length >= 2) break;
+  }
   app.run = run;
   app.show(new MapScreen(app, run));
 }

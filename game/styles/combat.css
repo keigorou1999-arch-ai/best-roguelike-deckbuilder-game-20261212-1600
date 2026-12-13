@@ -25,7 +25,7 @@
 .chip.str { color: var(--moss); }
 .chip.power { color: var(--moss); background: #e6e9d6; }
 
-.enemy { cursor: default; transition: filter 120ms ease; }
+.enemy { cursor: default; }
 .enemy.targetable { cursor: crosshair; }
 .enemy.targeted .art::after {
   content: ""; position: absolute; left: 6%; right: 6%; bottom: -10px; height: 30px; border: 3px dashed var(--vermilion); border-radius: 50%;
@@ -46,7 +46,6 @@
 .intent .what { font: 600 12px/1.1 var(--sans); color: var(--ink); max-width: 120px; }
 .intent .what b { display: block; font: 700 13px/1.1 var(--serif); }
 
-.player-side .powers { display: flex; gap: 4px; }
 
 .incoming {
   position: absolute; left: 30px; top: -40px; width: 230px; text-align: center; font: 600 13px/1.2 var(--sans); color: var(--ink);
@@ -102,6 +101,13 @@
   text-shadow: 2px 2px 0 var(--paper-light);
   animation: float-up 950ms cubic-bezier(.15, .9, .3, 1) forwards;
 }
+.float-num.hit { font-size: 50px; isolation: isolate; padding: 6px 12px; }
+.float-num.hit::before, .float-num.hit::after {
+  content: ""; position: absolute; z-index: -1;
+  clip-path: polygon(50% 0%, 61% 28%, 94% 16%, 74% 46%, 100% 68%, 67% 71%, 72% 100%, 49% 80%, 22% 98%, 30% 68%, 0% 64%, 26% 45%, 5% 14%, 38% 27%);
+}
+.float-num.hit::before { inset: -18px -22px; background: var(--ink); }
+.float-num.hit::after { inset: -14px -18px; background: #f3d9c8; }
 .float-num.blocked { color: var(--indigo); font-size: 24px; }
 .float-num.block { color: var(--indigo); font-size: 30px; }
 .float-num.status { font: 800 18px/1 var(--sans); color: var(--ink); -webkit-text-stroke: 0; background: var(--paper-light); border: 1.5px solid var(--ink); padding: 4px 7px; }
@@ -129,4 +135,3 @@
 .banner.hold { animation: none; }
 @keyframes banner { 0% { opacity: 0; transform: scaleX(0.6); } 15% { opacity: 1; transform: scaleX(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
 
-.help-line { position: absolute; left: 170px; right: 200px; top: 770px; text-align: center; font: 500 12px/1 var(--sans); color: var(--ink-soft); pointer-events: none; z-index: 1; }

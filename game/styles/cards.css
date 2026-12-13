@@ -45,12 +45,16 @@
 .card-back .turn { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 9.5px; color: var(--ink); display: block; margin-bottom: 2px; }
 .card-back .mini-cost { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--ink-soft); color: var(--paper-light); font: 700 10px/1 var(--serif); margin-right: 3px; vertical-align: 1px; }
 
-.card.big { transform: scale(1.18); transform-origin: top center; }
 .card.unplayable .card-cost { background: var(--ink-soft); }
 .card.rarity-rare .card-name { color: var(--vermilion); }
 
 .card-row { display: flex; gap: 26px; justify-content: center; }
-.room-screen .card-row .card { zoom: 1.28; }
+.room-screen .card-row .card { zoom: 1.12; }
+.room-screen .card-row.pairs { gap: 30px; }
+.room-screen .card-row.pairs .card { zoom: 1; }
+.pair-arrow { align-self: center; margin: 0 2px; }
+.card-pick .pair { display: flex; align-items: stretch; gap: 0; padding: 10px; border: 2px dashed transparent; }
+.card-pick:hover .pair { border-color: var(--vermilion); }
 .card-pick { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
 .card-pick .card { transition: transform 120ms ease, box-shadow 120ms ease; }
 .card-pick:hover .card { transform: translateY(-8px); box-shadow: 4px 8px 0 rgba(42, 37, 32, 0.4); }

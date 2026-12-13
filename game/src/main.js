@@ -1,14 +1,13 @@
-// FOLDWORK starts here: scales the 1280x800 stage to the window and runs the flow of a run, from the
-// title through the map, the rooms and the fights to the end of the run. ?seed=N fixes the run's
-// seed; ?shot=… opens a screenshot scene (src/shots.js) instead.
+// FOLDWORK starts here: fits the 1280x800 stage to the window and runs a run, title to end screen.
+// ?seed=N fixes the seed; ?shot=… opens a screenshot scene (src/shots.js).
 
-import { EVENTS } from './data/events.js';
-import { ENEMIES } from './data/enemies.js';
 import { startCombat } from './rules/combat.js';
 import { encounterFor, enterRoom, isFightRoom, loseCombat, newRun, shopStock, winCombat } from './rules/run.js';
 import { seedFromQuery } from './rules/rng.js';
-import { toggleMute, unlockAudio } from './audio/sound.js';
 import { CombatScreen } from './ui/combatScreen.js';
+import { EVENTS } from './data/events.js';
+import { ENEMIES } from './data/enemies.js';
+import { toggleMute, unlockAudio } from './audio/sound.js';
 import { EndScreen } from './ui/endScreen.js';
 import { MapScreen } from './ui/mapScreen.js';
 import { EventScreen, RestScreen, RewardScreen, ShopScreen, TreasureScreen } from './ui/roomScreens.js';

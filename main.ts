@@ -1,7 +1,8 @@
 // FOLDWORK hand-in (Node 22, standard library only). The game is game/: plain static files (index.html,
 // five stylesheets and ES modules under game/src, no library, no network request) for a roguelike
 // deckbuilder in which an origami crane climbs an archive and every card flips to its other side when
-// played. This program copies game/ and the four screenshots in screenshots/ to /output and writes
+// played. This program copies game/ and the four screenshots in screenshots/ (1-combat, the cover;
+// 2-map, 3-reward, 4-end, each rendered by the game's own ?shot= scenes) to /output and writes
 // /output/dossier.json with the kit's vendored make.fun library, byte for byte as the gate rebuilds it.
 //
 // Serve it locally with `node serve.ts` (or `node serve.ts --port 8093`), then open http://localhost:8080.

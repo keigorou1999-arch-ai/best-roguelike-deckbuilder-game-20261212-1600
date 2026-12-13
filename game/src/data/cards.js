@@ -3,15 +3,8 @@
 // to the other face on its way to the discard pile, so the next time you draw it, it is a
 // different card. A power is played once and stays on the table, so it has one face.
 //
-// Effects (`fx`) are small records the effect interpreter in rules/effects.js resolves in order:
-//   hit n [times] [all] [bonusTorn]  damage to the target (or every enemy)
-//   hitBlock                         damage equal to your Block
-//   hitPerFolded n                   n damage for each folded card left in your hand
-//   block n | doubleBlock            Block soaks damage until your next turn
-//   draw n | energy n | str n | heal n
-//   status s n [all]                 torn (takes 50% more) or damp (deals 25% less) on enemies
-//   flipHand                         flip every other card in your hand to its other face
-// The `diagram` names the folding diagram drawn on the card (ui/diagrams.js).
+// Effects (`fx`) are resolved in order by rules/effects.js; `diagram` names the card's folding
+// diagram (ui/diagrams.js).
 
 export const TYPE_ATTACK = 'attack';
 export const TYPE_SKILL = 'skill';

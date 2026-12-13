@@ -14,9 +14,16 @@ import { hudElement } from './hud.js';
 
 const RARITY_WORD = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare' };
 
-/** A card shown as its pair: the flat side large, then what it folds into. */
-function cardPair(id) {
-  return el('div.pair', {}, [cardElement({ id, folded: false })]);
+const TURN_ARROW = '<svg viewBox="0 0 40 60" width="34" height="52"><path d="M6 22 C14 8 28 8 34 20" fill="none" stroke="#2a2520" stroke-width="2"/><path d="M27 17 L34 21 L36 13" fill="none" stroke="#2a2520" stroke-width="2"/><path d="M34 40 C26 54 12 54 6 42" fill="none" stroke="#2a2520" stroke-width="2" stroke-dasharray="4 3"/><path d="M13 45 L6 41 L4 49" fill="none" stroke="#2a2520" stroke-width="2"/></svg>';
+
+/**
+ * A card shown as its pair when `both`: the flat side as you draw it, a turn-over arrow, then the
+ * folded side it becomes once played. Powers and one-sided cards show alone.
+ */
+function cardPair(id, both = false) {
+  const pair = el('div.pair', {}, [cardElement({ id, folded: false })]);
+  if (both && CARDS[id].folded) pair.append(el('div.pair-arrow', { html: TURN_ARROW }), cardElement({ id, folded: true }));
+  return pair;
 }
 
 class RoomScreen {
@@ -68,7 +75,7 @@ export class RewardScreen extends RoomScreen {
       el('div.spoil', { html: `${iconSvg('gold')}+${gold} gold` }),
       keepsake ? el('div.spoil', { html: `${iconSvg(KEEPSAKES[keepsake].glyph)}${KEEPSAKES[keepsake].name} <small>${KEEPSAKES[keepsake].text}</small>` }) : null,
     ]);
-    const row = el('div.card-row');
+    const row = el('div.card-row.pairs');
     this.keys = {};
     cards.forEach((id, i) => {
       const take = () => {
@@ -79,11 +86,11 @@ export class RewardScreen extends RoomScreen {
         this.leave();
       };
       this.keys[String(i + 1)] = take;
-      row.append(el('div.card-pick', { onclick: take }, [cardPair(id), el('div.rarity', {}, `${RARITY_WORD[CARDS[id].rarity]} · press ${i + 1}`)]));
+      row.append(el('div.card-pick', { onclick: take }, [cardPair(id, true), el('div.rarity', {}, `${RARITY_WORD[CARDS[id].rarity]} · press ${i + 1}`)]));
     });
     this.keys.s = () => this.leave();
     this.keys.escape = this.keys.s;
-    this.frame('Spoils of the shelf', `Choose one card to add to your deck. Each card is shown flat; its foot says what it becomes after you play it. Your deck has <b>${this.run.deck.length}</b> cards.`, [
+    this.frame('Spoils of the shelf', `Choose one card for your deck. Each comes as a pair: the side you draw, and the side it turns into once you play it. Your deck has <b>${this.run.deck.length}</b> cards.`, [
       spoils, row, el('div.actions', {}, el('button.btn', { onclick: () => this.leave(), html: 'Skip the card<span class="key">S</span>' })),
     ]);
   }

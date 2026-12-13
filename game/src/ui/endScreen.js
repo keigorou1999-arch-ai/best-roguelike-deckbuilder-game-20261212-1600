@@ -3,7 +3,7 @@
 import { BOSS_ROW } from '../rules/map.js';
 import { craneArt, enemyArt } from './art.js';
 import { el } from './dom.js';
-import { routeStrip } from './hud.js';
+import { mapPlanSvg } from './mapScreen.js';
 
 export class EndScreen {
   constructor(app, run, killer) {
@@ -35,11 +35,11 @@ export class EndScreen {
       el('span.stamp', {}, won ? 'Run complete' : 'Run over'),
       el('h2.verdict', { style: 'margin-top:12px' }, won ? 'The Candle is out' : 'Torn on the shelves'),
       el('p.lede', {}, won ? 'The archive goes dark and quiet. The pages are safe until the next lamp is lit.' : `The ${this.killerName || 'pests'} won this time. Every run deals a new map and new cards.`),
-      el('div', { style: 'display:flex;gap:40px;align-items:center' }, [
-        el('div', { html: picture }),
-        el('div.ledger', { style: 'width:520px' }, rows.map(([k, v]) => el('div.row', {}, [el('span', {}, k), el('span', {}, v)]))),
+      el('div.end-body', {}, [
+        el('div.end-art', { html: picture }),
+        el('div.ledger', {}, rows.map(([k, v]) => el('div.row', {}, [el('span', {}, k), el('span', {}, v)]))),
+        el('div.end-map', {}, [el('div.end-map-title', {}, `The route: ${run.path.length} rooms`), el('div', { html: mapPlanSvg(run, [], null, 300, 262) })]),
       ]),
-      el('div.end-route', {}, routeStrip(run, { ahead: false })),
       el('div.actions', {}, el('button.btn.primary', { onclick: () => this.app.newRun(), html: 'Start a new run<span class="key">Enter</span>' })),
     ]));
   }

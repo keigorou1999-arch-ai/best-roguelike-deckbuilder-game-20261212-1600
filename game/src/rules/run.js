@@ -1,10 +1,10 @@
 // A whole run: the crane's HP, gold, deck and keepsakes, the map and where it stands on it, and what
 // each kind of room gives. Pure rules; the screens in ui/ call these and draw the result.
 
-import { CARDS, STARTING_DECK, rewardPool } from '../data/cards.js';
+import { STARTING_DECK, rewardPool } from '../data/cards.js';
 import { ENCOUNTERS } from '../data/enemies.js';
-import { KEEPSAKES, STARTING_KEEPSAKE, keepsakePool } from '../data/keepsakes.js';
-import { BOSS_ROW, ROOM_BOSS, ROOM_ELITE, ROOM_FIGHT, generateMap, reachableRooms } from './map.js';
+import { STARTING_KEEPSAKE, keepsakePool } from '../data/keepsakes.js';
+import { ROOM_BOSS, ROOM_ELITE, ROOM_FIGHT, generateMap, reachableRooms } from './map.js';
 import { Rng } from './rng.js';
 
 export const START_HP = 62;
@@ -169,18 +169,4 @@ export function buyRemoval(run, stock, deckIndex) {
 
 export function isFightRoom(room) {
   return room.type === ROOM_FIGHT || room.type === ROOM_ELITE || room.type === ROOM_BOSS;
-}
-
-export function isBossFloor(run) {
-  return run.floor === BOSS_ROW + 1;
-}
-
-export function deckSummary(run) {
-  const counts = {};
-  for (const card of run.deck) counts[card.id] = (counts[card.id] || 0) + 1;
-  return Object.entries(counts).map(([id, n]) => ({ id, n, name: CARDS[id].name }));
-}
-
-export function keepsakeName(id) {
-  return KEEPSAKES[id].name;
 }
